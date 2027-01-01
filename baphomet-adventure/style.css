@@ -1,0 +1,189 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a1a;
+    color: #d4c4a8;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    user-select: none;
+}
+
+#game-container {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background: #2a2a2a;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    border: 4px solid #8b4513;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #1a1a2e;
+}
+
+/* =========================
+   GEDANKEN-BOX (oben)
+   ========================= */
+#thought-container {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#thought-bubble {
+    background: rgba(40, 30, 20, 0.92);
+    border: 3px solid #8b4513;
+    border-radius: 20px;
+    padding: 16px 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    position: relative;
+    text-align: center;
+}
+
+#thought-bubble::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 20px solid #8b4513;
+}
+
+#thought-text {
+    color: #f0e6d2;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    line-height: 1.4;
+}
+
+/* =========================
+   INVENTARLEISTE (unten)
+   ========================= */
+#inventory-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: linear-gradient(180deg, #3e2723 0%, #2d1b10 100%);
+    border-top: 4px solid #b8860b;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    z-index: 20;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.8);
+}
+
+#inventory-label {
+    color: #d4af37;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-right: 24px;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+#inventory-slots {
+    display: flex;
+    gap: 14px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+
+.inv-slot {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(145deg, #4a321a, #3a2210);
+    border: 3px solid #8b4513;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.1),
+                inset 0 -2px 4px rgba(0,0,0,0.4);
+}
+
+.inv-slot:hover {
+    border-color: #d4af37;
+    background: linear-gradient(145deg, #5a422a, #4a321a);
+    transform: translateY(-3px);
+}
+
+.inv-slot.selected {
+    border-color: #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4),
+                inset 0 2px 4px rgba(255,255,255,0.2);
+}
+
+.inv-slot.selected::after {
+    content: '✔';
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ffd700;
+    color: #2d1b10;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.inv-item-icon {
+    font-size: 32px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+}
+
+.inv-slot-empty {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.inv-slot-empty:hover {
+    transform: none;
+    border-color: #8b4513;
+    background: linear-gradient(145deg, #4a321a, #3a2210);
+}
+
+/* Scrollbar für Inventar */
+#inventory-slots::-webkit-scrollbar {
+    height: 8px;
+}
+#inventory-slots::-webkit-scrollbar-track {
+    background: #2d1b10;
+}
+#inventory-slots::-webkit-scrollbar-thumb {
+    background: #8b4513;
+    border-radius: 4px;
+}
